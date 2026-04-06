@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MuPi Academy — Where Minds Become Infinite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0d;
+    --ink-muted: #5a5750;
+    --ink-light: #9a9590;
+    --paper: #faf9f6;
+    --paper-warm: #f3f0e8;
+    --paper-card: #ffffff;
+    --math-hue: #3d2fa0;
+    --math-light: #edeaff;
+    --math-mid: #8b7fe8;
+    --physics-hue: #0a5c8a;
+    --physics-light: #e0f0fa;
+    --physics-mid: #4a9ec8;
+    --chem-hue: #1a6b45;
+    --chem-light: #dff2ea;
+    --chem-mid: #45a876;
+    --accent: #d4460a;
+    --border: rgba(15,14,13,0.1);
+    --border-strong: rgba(15,14,13,0.18);
+    --shadow-card: 0 1px 3px rgba(15,14,13,0.07), 0 4px 16px rgba(15,14,13,0.05);
+    --shadow-hover: 0 4px 12px rgba(15,14,13,0.1), 0 12px 40px rgba(15,14,13,0.08);
+    --r: 10px;
+    --r-lg: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(250,249,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--ink); letter-spacing: -0.3px;
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .logo-greek {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: var(--ink-muted); font-weight: 400;
+    letter-spacing: 2px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--ink-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a.active { color: var(--ink); }
+
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 6px; border-radius: var(--r); cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+    transition: all 0.18s; text-decoration: none; border: none; outline: none;
+  }
+  .btn-ghost {
+    background: transparent; color: var(--ink-muted);
+    padding: 8px 16px; border: 1px solid var(--border-strong);
+  }
+  .btn-ghost:hover { background: var(--paper-warm); color: var(--ink); }
+
+  .btn-primary {
+    background: var(--ink); color: var(--paper);
+    padding: 8px 18px;
+  }
+  .btn-primary:hover { background: #2a2925; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 6rem 2.5rem 5rem;
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 420px; gap: 4rem; align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+    background: #fdf0ea; border: 1px solid #f5c4a8;
+    border-radius: 99px; padding: 5px 14px; margin-bottom: 1.5rem;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:0.5; transform:scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.1; letter-spacing: -1px;
+    color: var(--ink); margin-bottom: 1.25rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--math-hue); }
+
+  .hero-sub {
+    font-size: 17px; color: var(--ink-muted); line-height: 1.7;
+    margin-bottom: 2rem; max-width: 480px;
+  }
+
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn-hero {
+    background: var(--ink); color: var(--paper);
+    padding: 13px 28px; font-size: 15px; border-radius: var(--r);
+  }
+  .btn-hero:hover { background: #2a2925; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,14,13,0.2); }
+  .btn-hero-outline {
+    background: transparent; color: var(--ink);
+    padding: 13px 28px; font-size: 15px; border-radius: var(--r);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-hero-outline:hover { background: var(--paper-warm); }
+
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; color: var(--ink); line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+
+  /* ── HERO VISUAL ── */
+  .hero-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  }
+  .mini-card {
+    background: var(--paper-card); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 1.1rem 1.2rem;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: floatIn 0.6s ease both;
+  }
+  .mini-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .mini-card:nth-child(1) { animation-delay: 0.1s; }
+  .mini-card:nth-child(2) { animation-delay: 0.2s; margin-top: 20px; }
+  .mini-card:nth-child(3) { animation-delay: 0.3s; }
+  .mini-card:nth-child(4) { animation-delay: 0.4s; margin-top: -20px; }
+
+  @keyframes floatIn {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .mini-subject {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .mini-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .mini-formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px; font-weight: 500;
+    margin-top: 8px;
+  }
+  .c-math .mini-subject { color: var(--math-hue); }
+  .c-math .mini-formula { color: var(--math-hue); background: var(--math-light); padding: 4px 8px; border-radius: 6px; display: inline-block; }
+  .c-physics .mini-subject { color: var(--physics-hue); }
+  .c-physics .mini-formula { color: var(--physics-hue); background: var(--physics-light); padding: 4px 8px; border-radius: 6px; display: inline-block; }
+  .c-chem .mini-subject { color: var(--chem-hue); }
+  .c-chem .mini-formula { color: var(--chem-hue); background: var(--chem-light); padding: 4px 8px; border-radius: 6px; display: inline-block; }
+
+  /* ── SECTION COMMON ── */
+  .section { padding: 5rem 2.5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-header { margin-bottom: 3rem; }
+  .section-eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-muted); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px; letter-spacing: -0.5px; line-height: 1.15;
+  }
+  .section-sub { font-size: 16px; color: var(--ink-muted); margin-top: 0.5rem; }
+
+  /* ── TOPICS ── */
+  #topics { background: var(--paper-warm); }
+
+  .filter-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2.5rem;
+  }
+  .filter-btn {
+    padding: 7px 18px; border-radius: 99px;
+    border: 1px solid var(--border-strong);
+    background: var(--paper-card); color: var(--ink-muted);
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .filter-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .subject-block { margin-bottom: 3.5rem; }
+  .subject-heading {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 1.25rem; padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .subject-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; letter-spacing: -0.3px;
+  }
+  .subject-count {
+    font-size: 13px; color: var(--ink-muted); margin-left: auto;
+  }
+
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .topic-card {
+    background: var(--paper-card); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 1.2rem 1.4rem;
+    cursor: pointer; transition: all 0.2s;
+    box-shadow: var(--shadow-card);
+    text-decoration: none; color: inherit; display: block;
+  }
+  .topic-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-strong);
+  }
+  .topic-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 500;
+    margin-bottom: 10px; flex-shrink: 0;
+  }
+  .topic-name { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+  .topic-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.5; margin-bottom: 12px; }
+  .topic-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 99px;
+    border: 1px solid var(--border); color: var(--ink-muted);
+  }
+
+  .math-icon-bg { background: var(--math-light); color: var(--math-hue); }
+  .physics-icon-bg { background: var(--physics-light); color: var(--physics-hue); }
+  .chem-icon-bg { background: var(--chem-light); color: var(--chem-hue); }
+
+  /* ── WHY ── */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .why-card {
+    background: var(--paper-card); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+  .why-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px; color: var(--border-strong); line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .why-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .why-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--ink); color: var(--paper);
+    padding: 4rem 2.5rem; text-align: center;
+  }
+  .cta-band h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px; letter-spacing: -0.5px; margin-bottom: 0.75rem;
+  }
+  .cta-band p { color: rgba(250,249,246,0.65); margin-bottom: 2rem; font-size: 16px; }
+  .btn-white {
+    background: var(--paper); color: var(--ink);
+    padding: 13px 28px; font-size: 15px; border-radius: var(--r);
+  }
+  .btn-white:hover { background: var(--paper-warm); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--paper-warm);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2.5rem;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  }
+  .footer-brand .logo { margin-bottom: 0.75rem; }
+  .footer-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+  .footer-col h4 { font-size: 13px; font-weight: 600; margin-bottom: 1rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .footer-col a {
+    display: block; font-size: 13px; color: var(--ink-muted);
+    text-decoration: none; margin-bottom: 0.5rem; transition: color 0.15s;
+  }
+  .footer-col a:hover { color: var(--ink); }
+  .footer-bottom {
+    max-width: 1100px; margin: 2rem auto 0;
+    padding-top: 1.5rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 12px; color: var(--ink-light); }
+
+  /* ── MODAL OVERLAY ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(15,14,13,0.55);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--paper-card); border-radius: 20px;
+    width: 100%; max-width: 420px;
+    padding: 2.5rem; position: relative;
+    box-shadow: 0 24px 80px rgba(15,14,13,0.25);
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.25s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+  .modal-close {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    width: 28px; height: 28px; border-radius: 99px;
+    background: var(--paper-warm); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--ink-muted); transition: background 0.15s;
+  }
+  .modal-close:hover { background: var(--border); }
+
+  .modal-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px; margin-bottom: 0.25rem; color: var(--math-hue);
+  }
+  .modal-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px; margin-bottom: 0.3rem;
+  }
+  .modal-sub { font-size: 14px; color: var(--ink-muted); margin-bottom: 1.75rem; }
+
+  .form-group { margin-bottom: 1rem; }
+  .form-label {
+    display: block; font-size: 13px; font-weight: 500;
+    margin-bottom: 6px; color: var(--ink);
+  }
+  .form-input {
+    width: 100%; padding: 10px 14px;
+    border: 1px solid var(--border-strong); border-radius: var(--r);
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    background: var(--paper); color: var(--ink);
+    transition: border-color 0.15s, box-shadow 0.15s; outline: none;
+  }
+  .form-input:focus {
+    border-color: var(--math-hue);
+    box-shadow: 0 0 0 3px rgba(61,47,160,0.1);
+  }
+  .form-input::placeholder { color: var(--ink-light); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .btn-form {
+    width: 100%; padding: 12px;
+    background: var(--ink); color: var(--paper);
+    border: none; border-radius: var(--r);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    margin-top: 0.5rem; transition: all 0.18s;
+  }
+  .btn-form:hover { background: #2a2925; transform: translateY(-1px); }
+
+  .modal-divider {
+    display: flex; align-items: center; gap: 12px;
+    margin: 1.25rem 0; font-size: 13px; color: var(--ink-light);
+  }
+  .modal-divider::before, .modal-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  .btn-google {
+    width: 100%; padding: 11px;
+    background: var(--paper-warm); color: var(--ink);
+    border: 1px solid var(--border-strong); border-radius: var(--r);
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    font-weight: 500; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; gap: 10px;
+    transition: all 0.15s;
+  }
+  .btn-google:hover { background: #eeede8; }
+
+  .modal-switch {
+    text-align: center; font-size: 13px;
+    color: var(--ink-muted); margin-top: 1.25rem;
+  }
+  .modal-switch a {
+    color: var(--math-hue); font-weight: 500;
+    text-decoration: none; cursor: pointer;
+  }
+  .modal-switch a:hover { text-decoration: underline; }
+
+  .select-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1rem;
+  }
+  .select-pill {
+    padding: 9px 12px; border: 1px solid var(--border-strong);
+    border-radius: var(--r); font-size: 13px; text-align: center;
+    cursor: pointer; transition: all 0.15s; color: var(--ink-muted);
+    background: var(--paper);
+  }
+  .select-pill:hover { border-color: var(--math-hue); color: var(--math-hue); }
+  .select-pill.selected { background: var(--math-light); border-color: var(--math-mid); color: var(--math-hue); font-weight: 500; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="logo">
+    MuPi <span style="color:var(--math-hue)">Academy</span>
+    <span class="logo-greek">μπ∞σ</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-ghost" onclick="openModal('login')">Log in</button>
+    <button class="btn btn-primary" onclick="openModal('signup')">Get started</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section style="padding: 0 0 2rem;">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Now open for 2025–26 batch
+      </div>
+      <h1>Where Minds<br>Become <em>Infinite</em></h1>
+      <p class="hero-sub">
+        MuPi Academy — Hyderabad's trusted STEM tuition centre. Master Mathematics, Physics & Chemistry from Class 6 all the way to JEE & NEET.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-hero" onclick="openModal('signup')">Start for free</button>
+        <a href="#topics" class="btn btn-hero-outline">Browse topics</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Students taught</div>
+        </div>
+        <div>
+          <div class="stat-num">95%</div>
+          <div class="stat-label">Pass rate</div>
+        </div>
+        <div>
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Years experience</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="mini-card c-math">
+        <div class="mini-subject">Mathematics</div>
+        <div class="mini-title">Quadratic equations</div>
+        <div style="font-size:12px;color:var(--ink-muted)">Discriminant, roots, factorisation</div>
+        <div class="mini-formula">x = (−b ± √Δ) / 2a</div>
+      </div>
+      <div class="mini-card c-physics">
+        <div class="mini-subject">Physics</div>
+        <div class="mini-title">Laws of motion</div>
+        <div style="font-size:12px;color:var(--ink-muted)">Newton's second law</div>
+        <div class="mini-formula">F = ma</div>
+      </div>
+      <div class="mini-card c-chem">
+        <div class="mini-subject">Chemistry</div>
+        <div class="mini-title">Chemical equilibrium</div>
+        <div style="font-size:12px;color:var(--ink-muted)">Equilibrium constant</div>
+        <div class="mini-formula">Kc = [C]<sup>c</sup>[D]<sup>d</sup>/[A]<sup>a</sup>[B]<sup>b</sup></div>
+      </div>
+      <div class="mini-card c-math">
+        <div class="mini-subject">Mathematics</div>
+        <div class="mini-title">Integration</div>
+        <div style="font-size:12px;color:var(--ink-muted)">Fundamental theorem</div>
+        <div class="mini-formula">∫f(x)dx = F(x)+C</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TOPICS ══ -->
+<section class="section" id="topics">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Study resources</div>
+      <div class="section-title">All Topics</div>
+      <div class="section-sub">Concept explanations and key formulas — CBSE, JEE & NEET aligned</div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterTopics('all',this)">All subjects</button>
+      <button class="filter-btn" onclick="filterTopics('math',this)">Mathematics</button>
+      <button class="filter-btn" onclick="filterTopics('physics',this)">Physics</button>
+      <button class="filter-btn" onclick="filterTopics('chemistry',this)">Chemistry</button>
+    </div>
+
+    <!-- MATHEMATICS -->
+    <div class="subject-block" id="block-math">
+      <div class="subject-heading">
+        <span class="subject-dot" style="background:var(--math-hue)"></span>
+        <span class="subject-name">Mathematics</span>
+        <span class="subject-count">8 topics · Classes 6–12 · JEE</span>
+      </div>
+      <div class="topics-grid">
+        <a href="#" class="topic-card">
+          <div class="topic-icon math-icon-bg">f(x)</div>
+          <div class="topic-name">Quadratic equations</div>
+          <div class="topic-desc">Roots, discriminant, sum & product of roots, completing the square.</div>
+          <div class="topic-tags"><span class="tag">Algebra</span><span class="tag">Class 10</span><span class="tag">JEE</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon math-icon-bg">sin</div>
+          <div class="topic-name">Trigonometry</div>
+          <div class="topic-desc">Ratios, standard angles, identities (Pythagorean, double-angle), inverse trig.</div>
+          <div class="topic-tags"><span class="tag">Class 10–11</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon math-icon-bg">∫</div>
+          <div class="topic-name">Calculus</div>
+          <div class="topic-desc">Limits, continuity, derivatives (chain, product rules), and indefinite integrals.</div>
+          <div class="topic-tags"><span class="tag">Class 12</span><span class="tag">JEE</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon math-icon-bg">P</div>
+          <div class="topic-name">Probability & statistics</div>
+          <div class="topic-desc">Classical probability, Bayes' theorem, mean, variance, distributions.</div>
+          <div class="topic-tags"><span class="tag">Class 11–12</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon math-icon-bg">Σ</div>
+          <div class="topic-name">Sequences & series</div>
+          <div class="topic-desc">AP, GP, HP progressions. Sum formulas, special series, binomial theorem.</div>
+          <div class="topic-tags"><span class="tag">Class 11</span><span class="tag">JEE</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon math-icon-bg">xy</div>
+          <div class="topic-name">Coordinate geometry</div>
+          <div class="topic-desc">Straight lines, circles, conics — parabola, ellipse, hyperbola.</div>
+          <div class="topic-tags"><span class="tag">Class 11–12</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon math-icon-bg">[ ]</div>
+          <div class="topic-name">Matrices & determinants</div>
+          <div class="topic-desc">Matrix operations, inverse, Cramer's rule, system of equations.</div>
+          <div class="topic-tags"><span class="tag">Class 12</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon math-icon-bg">nCr</div>
+          <div class="topic-name">Permutations & combinations</div>
+          <div class="topic-desc">Fundamental counting, nPr, nCr, and binomial applications.</div>
+          <div class="topic-tags"><span class="tag">Class 11</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- PHYSICS -->
+    <div class="subject-block" id="block-physics">
+      <div class="subject-heading">
+        <span class="subject-dot" style="background:var(--physics-hue)"></span>
+        <span class="subject-name">Physics</span>
+        <span class="subject-count">8 topics · Classes 8–12 · JEE · NEET</span>
+      </div>
+      <div class="topics-grid">
+        <a href="#" class="topic-card">
+          <div class="topic-icon physics-icon-bg">F=ma</div>
+          <div class="topic-name">Laws of motion</div>
+          <div class="topic-desc">Newton's three laws, inertia, momentum, impulse, friction, free-body diagrams.</div>
+          <div class="topic-tags"><span class="tag">Mechanics</span><span class="tag">Class 11</span><span class="tag">JEE</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon physics-icon-bg">W</div>
+          <div class="topic-name">Work, energy & power</div>
+          <div class="topic-desc">Work-energy theorem, kinetic & potential energy, conservation of energy.</div>
+          <div class="topic-tags"><span class="tag">Mechanics</span><span class="tag">Class 11</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon physics-icon-bg">E</div>
+          <div class="topic-name">Electrostatics</div>
+          <div class="topic-desc">Coulomb's law, electric field, Gauss's law, electric potential, capacitors.</div>
+          <div class="topic-tags"><span class="tag">Class 12</span><span class="tag">JEE</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon physics-icon-bg">λ</div>
+          <div class="topic-name">Optics</div>
+          <div class="topic-desc">Reflection, refraction, lens/mirror formulas, TIR, wave optics.</div>
+          <div class="topic-tags"><span class="tag">Class 12</span><span class="tag">NEET</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon physics-icon-bg">ΔS</div>
+          <div class="topic-name">Thermodynamics</div>
+          <div class="topic-desc">Zeroth to third laws, internal energy, heat engines, Carnot cycle, entropy.</div>
+          <div class="topic-tags"><span class="tag">Class 11</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon physics-icon-bg">hν</div>
+          <div class="topic-name">Modern physics</div>
+          <div class="topic-desc">Photoelectric effect, de Broglie wavelength, Bohr's model, radioactivity.</div>
+          <div class="topic-tags"><span class="tag">Class 12</span><span class="tag">JEE</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon physics-icon-bg">I</div>
+          <div class="topic-name">Current electricity</div>
+          <div class="topic-desc">Ohm's law, Kirchhoff's laws, Wheatstone bridge, EMF and cells.</div>
+          <div class="topic-tags"><span class="tag">Class 12</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon physics-icon-bg">B</div>
+          <div class="topic-name">Magnetism</div>
+          <div class="topic-desc">Biot-Savart law, Ampere's law, magnetic force, solenoid, electromagnetic induction.</div>
+          <div class="topic-tags"><span class="tag">Class 12</span><span class="tag">JEE</span></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- CHEMISTRY -->
+    <div class="subject-block" id="block-chemistry">
+      <div class="subject-heading">
+        <span class="subject-dot" style="background:var(--chem-hue)"></span>
+        <span class="subject-name">Chemistry</span>
+        <span class="subject-count">8 topics · Classes 9–12 · JEE · NEET</span>
+      </div>
+      <div class="topics-grid">
+        <a href="#" class="topic-card">
+          <div class="topic-icon chem-icon-bg">⚛</div>
+          <div class="topic-name">Atomic structure</div>
+          <div class="topic-desc">Bohr model, quantum numbers, orbitals, electronic configuration, periodic trends.</div>
+          <div class="topic-tags"><span class="tag">Physical</span><span class="tag">Class 11</span><span class="tag">JEE</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon chem-icon-bg">⇌</div>
+          <div class="topic-name">Chemical bonding</div>
+          <div class="topic-desc">Ionic, covalent, metallic bonds. Lewis structures, VSEPR, hybridization.</div>
+          <div class="topic-tags"><span class="tag">Physical</span><span class="tag">Class 11</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon chem-icon-bg">⇄</div>
+          <div class="topic-name">Chemical equilibrium</div>
+          <div class="topic-desc">Kc, Kp, Le Chatelier's principle, ionic equilibrium, buffer solutions.</div>
+          <div class="topic-tags"><span class="tag">Physical</span><span class="tag">Class 11</span><span class="tag">NEET</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon chem-icon-bg">C</div>
+          <div class="topic-name">Organic chemistry basics</div>
+          <div class="topic-desc">IUPAC naming, functional groups, isomerism, reaction mechanisms (SN1, SN2).</div>
+          <div class="topic-tags"><span class="tag">Organic</span><span class="tag">Class 11–12</span><span class="tag">NEET</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon chem-icon-bg">e⁻</div>
+          <div class="topic-name">Electrochemistry</div>
+          <div class="topic-desc">Electrochemical cells, EMF, Nernst equation, Faraday's laws, conductance.</div>
+          <div class="topic-tags"><span class="tag">Physical</span><span class="tag">Class 12</span><span class="tag">JEE</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon chem-icon-bg">k</div>
+          <div class="topic-name">Chemical kinetics</div>
+          <div class="topic-desc">Rate laws, order, molecularity, rate constant, Arrhenius equation, half-life.</div>
+          <div class="topic-tags"><span class="tag">Physical</span><span class="tag">Class 12</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon chem-icon-bg">d</div>
+          <div class="topic-name">p-Block & d-Block elements</div>
+          <div class="topic-desc">Properties, oxidation states, reactions of transition metals and groups 13–18.</div>
+          <div class="topic-tags"><span class="tag">Inorganic</span><span class="tag">Class 12</span><span class="tag">NEET</span></div>
+        </a>
+        <a href="#" class="topic-card">
+          <div class="topic-icon chem-icon-bg">ΔH</div>
+          <div class="topic-name">Thermochemistry</div>
+          <div class="topic-desc">Enthalpy, Hess's law, bond enthalpies, standard heats of formation.</div>
+          <div class="topic-tags"><span class="tag">Physical</span><span class="tag">Class 11</span><span class="tag">JEE</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY ══ -->
+<section class="section" id="courses">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Why choose us</div>
+      <div class="section-title">Built for results</div>
+      <div class="section-sub">Every feature is designed to help students go from confused to confident.</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-title">Small batch sizes</div>
+        <div class="why-desc">Max 12 students per batch — every student gets personal attention and direct interaction with Dr. Narendra.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-title">Concept-first teaching</div>
+        <div class="why-desc">Deep understanding over rote memorisation. Students learn to think, not just repeat answers.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-title">Weekly assessments</div>
+        <div class="why-desc">Regular tests, detailed feedback, and parent progress reports every month to track growth.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <div class="why-title">Daily doubt sessions</div>
+        <div class="why-desc">Dedicated WhatsApp support and in-person doubt clearing sessions 6 days a week.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <div class="why-title">Online & offline</div>
+        <div class="why-desc">Attend at our Hyderabad centre or join live classes from home — your choice, same quality.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BAND ══ -->
+<section class="cta-band">
+  <h2>Ready to become infinite?</h2>
+  <p>Join 200+ students already learning with Dr. Narendra. Book a free demo class — no commitment.</p>
+  <button class="btn btn-white" onclick="openModal('signup')">Create free account →</button>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:0.75rem">MuPi <span style="color:var(--math-hue)">Academy</span> <span class="logo-greek">μπ∞σ</span></div>
+      <p class="footer-desc">A STEM tuition centre in Hyderabad where curiosity meets clarity. Serving students across Madhapur, Kukatpally, Miyapur and online.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Subjects</h4>
+      <a href="#">Mathematics</a>
+      <a href="#">Physics</a>
+      <a href="#">Chemistry</a>
+      <a href="#">JEE Prep</a>
+      <a href="#">NEET Prep</a>
+    </div>
+    <div class="footer-col">
+      <h4>Academy</h4>
+      <a href="#">About us</a>
+      <a href="#">Courses</a>
+      <a href="#">Fee structure</a>
+      <a href="#">Blog</a>
+      <a href="#">Quiz</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+919441989207">+91 94419 89207</a>
+      <a href="https://wa.me/919441989207">WhatsApp</a>
+      <a href="#">Book demo class</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 MuPi Academy by Dr. Narendra, Hyderabad. All rights reserved.</p>
+    <p>Where every mind is infinite.</p>
+  </div>
+</footer>
+
+<!-- ══ LOGIN MODAL ══ -->
+<div class="modal-overlay" id="modal-login" onclick="closeOnOverlay(event,'login')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <div class="modal-logo">MuPi Academy</div>
+    <div class="modal-title">Welcome back</div>
+    <div class="modal-sub">Log in to access your study materials</div>
+
+    <button class="btn-google" onclick="">
+      <svg width="16" height="16" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"/><path fill="#FBBC05" d="M3.964 10.707A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.707V4.961H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.039l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.961L3.964 6.293C4.672 4.166 6.656 3.58 9 3.58z"/></svg>
+      Continue with Google
+    </button>
+
+    <div class="modal-divider">or</div>
+
+    <div class="form-group">
+      <label class="form-label">Email address</label>
+      <input type="email" class="form-input" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-input" placeholder="Enter your password">
+    </div>
+    <div style="text-align:right;margin-bottom:0.5rem">
+      <a href="#" style="font-size:13px;color:var(--math-hue);text-decoration:none">Forgot password?</a>
+    </div>
+    <button class="btn-form">Log in</button>
+
+    <div class="modal-switch">
+      Don't have an account? <a onclick="switchModal('login','signup')">Sign up free</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SIGNUP MODAL ══ -->
+<div class="modal-overlay" id="modal-signup" onclick="closeOnOverlay(event,'signup')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signup')">✕</button>
+    <div class="modal-logo">MuPi Academy</div>
+    <div class="modal-title">Create your account</div>
+    <div class="modal-sub">Free to join. Start learning today.</div>
+
+    <button class="btn-google">
+      <svg width="16" height="16" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z"/><path fill="#FBBC05" d="M3.964 10.707A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.707V4.961H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.039l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.961L3.964 6.293C4.672 4.166 6.656 3.58 9 3.58z"/></svg>
+      Continue with Google
+    </button>
+
+    <div class="modal-divider">or</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First name</label>
+        <input type="text" class="form-input" placeholder="Arjun">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last name</label>
+        <input type="text" class="form-input" placeholder="Reddy">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email address</label>
+      <input type="email" class="form-input" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" class="form-input" placeholder="Min 8 characters">
+    </div>
+    <div class="form-group">
+      <label class="form-label" style="margin-bottom:8px">I am preparing for</label>
+      <div class="select-row">
+        <div class="select-pill" onclick="togglePill(this)">JEE Mains</div>
+        <div class="select-pill" onclick="togglePill(this)">JEE Advanced</div>
+        <div class="select-pill" onclick="togglePill(this)">NEET</div>
+        <div class="select-pill" onclick="togglePill(this)">CBSE Boards</div>
+      </div>
+    </div>
+    <button class="btn-form">Create account</button>
+
+    <div class="modal-switch">
+      Already have an account? <a onclick="switchModal('signup','login')">Log in</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function switchModal(from, to) {
+    closeModal(from);
+    setTimeout(() => openModal(to), 200);
+  }
+  function closeOnOverlay(e, id) {
+    if (e.target === document.getElementById('modal-' + id)) closeModal(id);
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      ['login','signup'].forEach(closeModal);
+      document.body.style.overflow = '';
+    }
+  });
+
+  function filterTopics(sub, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['math','physics','chemistry'].forEach(s => {
+      const block = document.getElementById('block-' + s);
+      if (block) block.style.display = (sub === 'all' || sub === s) ? 'block' : 'none';
+    });
+  }
+
+  function togglePill(el) {
+    el.classList.toggle('selected');
+  }
+</script>
+</body>
+</html>
